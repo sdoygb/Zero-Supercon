@@ -1,5 +1,8 @@
 # Zero-Supercon
 
+[![tests](https://github.com/sdoygb/Zero-Supercon/actions/workflows/tests.yml/badge.svg)](https://github.com/sdoygb/Zero-Supercon/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **从 α²F 到临界温度的一条零参数链。** 材料只提供声子谱与结构；库仑赝势 μ\*、X（ε_F/ω_D）、T_c 的其余部分全部由式子给出。
 
 ```
@@ -103,11 +106,14 @@ python3 examples/batch_jarvis.py
 ## 测试
 
 ```bash
-python3 tests/test_regression.py
+pytest -q                          # 3 passed
+python3 tests/test_regression.py   # 不装 pytest 也能跑
 # T1 μ*=0.098930  Tc=29.680818 K
 # T2 n=845 median=0.8844 [0.5,2]=0.920 corr=0.9943
 # 全部通过
 ```
+
+CI 在 Python 3.9／3.10／3.12 上跑同一套测试（`.github/workflows/tests.yml`）。
 
 ## 已知局限
 
@@ -118,7 +124,13 @@ python3 tests/test_regression.py
 
 ## 引用
 
-Zero 库 Zb072《规范场的动力学与耗散：横向模式数、逐点守恒与电阻为零的判据》§11。
+- 软件：`CITATION.cff`（Zenodo DOI 待归档后补）。
+- 方法：Zero 库 Zb072《规范场的动力学与耗散：横向模式数、逐点守恒与电阻为零的判据》§11。
+- 软件论文：`paper.md`（JOSS 格式；投稿窗口见 `SUBMISSION.md`）。
+
+## 开发
+
+`CONTRIBUTING.md`（安装、测试、发布流程）、`CHANGELOG.md`、`AI_USAGE.md`（AI 使用披露）。
 
 ## 许可
 

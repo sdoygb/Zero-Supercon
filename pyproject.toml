@@ -4,13 +4,19 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "zero-supercon"
-version = "1.0.0"
+version = "1.0.1"
 description = "From alpha^2F to Tc: a parameter-free chain (Zero library, Zb072 §11)"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [{ name = "Zero Library" }]
 dependencies = ["numpy>=1.20"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 keywords = ["superconductivity", "critical temperature", "electron-phonon"]
 
 [project.urls]

@@ -22,6 +22,9 @@ from typing import Optional
 
 import numpy as np
 
+# numpy 2.0 renamed trapz -> trapezoid; support both.
+_TRAPZ = getattr(np, "trapezoid", None) or getattr(np, "trapz")
+
 # ---------------------------------------------------------------- 常数
 # 编号即出处：见 docs/FORMULA_MAP.md
 A_BOHR = 0.529177210903          # Å，玻尔半径（单位换算，不是锚）
@@ -73,11 +76,11 @@ def moments_from_a2f(omega, a2f, unit_to_K: float = MEV_TO_K):
     w = a2f[m] / omega[m]
     w = w[m] if False else w
     om = omega[m]
-    den = float(np.trapezoid(w, om))
+    den = float(_TRAPZ(w, om))
     if den <= 0:
         return float("nan"), float("nan")
     lam = 2.0 * den
-    wlog = float(np.exp(np.trapezoid(w * np.log(om), om) / den)) * unit_to_K
+    wlog = float(np.exp(_TRAPZ(w * np.log(om), om) / den)) * unit_to_K
     return lam, wlog
 
 

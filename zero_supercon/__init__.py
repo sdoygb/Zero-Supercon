@@ -20,7 +20,7 @@ from .chain import (ChainInput, ChainOutput, chain, mu_hat, mu_star,
                     moments_from_a2f, allen_dynes)
 from .sources import from_jarvis, from_a2f, load_jarvis
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 __all__ = [
     "ChainInput", "ChainOutput", "chain", "mu_hat", "mu_star",
     "moments_from_a2f", "allen_dynes",

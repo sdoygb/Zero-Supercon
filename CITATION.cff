@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: Ouyang
+    given-names: Guobin
+    affiliation: "Independent researcher, China"
+title: "Zero-Supercon: from alpha^2F to the superconducting critical temperature"
+version: 1.0.1
+date-released: 2026-11-28
+license: MIT
+repository-code: "https://github.com/sdoygb/Zero-Supercon"
+keywords:
+  - superconductivity
+  - critical temperature
+  - electron-phonon coupling
+  - materials informatics
