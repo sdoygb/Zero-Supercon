@@ -1,0 +1,492 @@
+{
+ "source": "Supercon_data.csv (16,414 rows); composition match to JARVIS 1058",
+ "n": 81,
+ "rows": [
+  {
+   "jid": "JVASP-1014",
+   "formula": "Ta",
+   "composition": "Ta",
+   "tc_meas": 4.377
+  },
+  {
+   "jid": "JVASP-107680",
+   "formula": "Nb3Os",
+   "composition": "Nb3Os",
+   "tc_meas": 0.663
+  },
+  {
+   "jid": "JVASP-108072",
+   "formula": "GaSiSr",
+   "composition": "GaSiSr",
+   "tc_meas": 5.0
+  },
+  {
+   "jid": "JVASP-111352",
+   "formula": "IrMo",
+   "composition": "IrMo",
+   "tc_meas": 5.325
+  },
+  {
+   "jid": "JVASP-114361",
+   "formula": "NTi",
+   "composition": "NTi",
+   "tc_meas": 5.6
+  },
+  {
+   "jid": "JVASP-118591",
+   "formula": "LaN",
+   "composition": "LaN",
+   "tc_meas": 1.175
+  },
+  {
+   "jid": "JVASP-11981",
+   "formula": "AlNb3",
+   "composition": "AlNb3",
+   "tc_meas": 17.5
+  },
+  {
+   "jid": "JVASP-13861",
+   "formula": "NZr",
+   "composition": "NZr",
+   "tc_meas": 9.85
+  },
+  {
+   "jid": "JVASP-14490",
+   "formula": "CMo",
+   "composition": "CMo",
+   "tc_meas": 10.152
+  },
+  {
+   "jid": "JVASP-14492",
+   "formula": "NbO",
+   "composition": "NbO",
+   "tc_meas": 1.38
+  },
+  {
+   "jid": "JVASP-14524",
+   "formula": "GaMo3",
+   "composition": "GaMo3",
+   "tc_meas": 0.76
+  },
+  {
+   "jid": "JVASP-14525",
+   "formula": "CoSi2",
+   "composition": "CoSi2",
+   "tc_meas": 1.307
+  },
+  {
+   "jid": "JVASP-14601",
+   "formula": "Sn",
+   "composition": "Sn",
+   "tc_meas": 3.741
+  },
+  {
+   "jid": "JVASP-14667",
+   "formula": "BHf",
+   "composition": "BHf",
+   "tc_meas": 3.1
+  },
+  {
+   "jid": "JVASP-14726",
+   "formula": "B2Nb",
+   "composition": "B2Nb",
+   "tc_meas": 4.598
+  },
+  {
+   "jid": "JVASP-14727",
+   "formula": "BZr",
+   "composition": "BZr",
+   "tc_meas": 3.1
+  },
+  {
+   "jid": "JVASP-14741",
+   "formula": "NTi",
+   "composition": "NTi",
+   "tc_meas": 5.6
+  },
+  {
+   "jid": "JVASP-14771",
+   "formula": "IrTi3",
+   "composition": "IrTi3",
+   "tc_meas": 5.185
+  },
+  {
+   "jid": "JVASP-14837",
+   "formula": "V",
+   "composition": "V",
+   "tc_meas": 5.22
+  },
+  {
+   "jid": "JVASP-14884",
+   "formula": "AlMo3",
+   "composition": "AlMo3",
+   "tc_meas": 0.58
+  },
+  {
+   "jid": "JVASP-14900",
+   "formula": "MoNiP",
+   "composition": "MoNiP",
+   "tc_meas": 15.5
+  },
+  {
+   "jid": "JVASP-14960",
+   "formula": "SiV3",
+   "composition": "SiV3",
+   "tc_meas": 16.708
+  },
+  {
+   "jid": "JVASP-14989",
+   "formula": "NNb",
+   "composition": "NNb",
+   "tc_meas": 13.544
+  },
+  {
+   "jid": "JVASP-15003",
+   "formula": "Nb3Pt",
+   "composition": "Nb3Pt",
+   "tc_meas": 9.516
+  },
+  {
+   "jid": "JVASP-15004",
+   "formula": "OTi",
+   "composition": "OTi",
+   "tc_meas": 0.72
+  },
+  {
+   "jid": "JVASP-15008",
+   "formula": "GaNb3",
+   "composition": "GaNb3",
+   "tc_meas": 17.6
+  },
+  {
+   "jid": "JVASP-15025",
+   "formula": "NNb",
+   "composition": "NNb",
+   "tc_meas": 13.544
+  },
+  {
+   "jid": "JVASP-15075",
+   "formula": "HfN",
+   "composition": "HfN",
+   "tc_meas": 8.83
+  },
+  {
+   "jid": "JVASP-15255",
+   "formula": "AlSiSr",
+   "composition": "AlSiSr",
+   "tc_meas": 4.75
+  },
+  {
+   "jid": "JVASP-15451",
+   "formula": "AlNbNi2",
+   "composition": "AlNbNi2",
+   "tc_meas": 1.075
+  },
+  {
+   "jid": "JVASP-16550",
+   "formula": "Hg2Na",
+   "composition": "Hg2Na",
+   "tc_meas": 1.62
+  },
+  {
+   "jid": "JVASP-16588",
+   "formula": "NbRu3",
+   "composition": "NbRu3",
+   "tc_meas": 13.5
+  },
+  {
+   "jid": "JVASP-17215",
+   "formula": "AlGeSr",
+   "composition": "AlGeSr",
+   "tc_meas": 6.7
+  },
+  {
+   "jid": "JVASP-17589",
+   "formula": "FeLiP",
+   "composition": "FeLiP",
+   "tc_meas": 4.965
+  },
+  {
+   "jid": "JVASP-17669",
+   "formula": "CInTi2",
+   "composition": "CInTi2",
+   "tc_meas": 3.1
+  },
+  {
+   "jid": "JVASP-18048",
+   "formula": "SnV3",
+   "composition": "SnV3",
+   "tc_meas": 4.463
+  },
+  {
+   "jid": "JVASP-18790",
+   "formula": "SnTa3",
+   "composition": "SnTa3",
+   "tc_meas": 6.692
+  },
+  {
+   "jid": "JVASP-19668",
+   "formula": "Nb3Sn",
+   "composition": "Nb3Sn",
+   "tc_meas": 16.9
+  },
+  {
+   "jid": "JVASP-19679",
+   "formula": "NZr",
+   "composition": "NZr",
+   "tc_meas": 9.85
+  },
+  {
+   "jid": "JVASP-19755",
+   "formula": "SbV3",
+   "composition": "SbV3",
+   "tc_meas": 0.65
+  },
+  {
+   "jid": "JVASP-19765",
+   "formula": "RhV3",
+   "composition": "RhV3",
+   "tc_meas": 0.19
+  },
+  {
+   "jid": "JVASP-19767",
+   "formula": "NNb",
+   "composition": "NNb",
+   "tc_meas": 13.544
+  },
+  {
+   "jid": "JVASP-19777",
+   "formula": "Cr3Ir",
+   "composition": "Cr3Ir",
+   "tc_meas": 0.256
+  },
+  {
+   "jid": "JVASP-19875",
+   "formula": "AlOs",
+   "composition": "AlOs",
+   "tc_meas": 0.39
+  },
+  {
+   "jid": "JVASP-19889",
+   "formula": "CNb",
+   "composition": "CNb",
+   "tc_meas": 10.025
+  },
+  {
+   "jid": "JVASP-19896",
+   "formula": "NV",
+   "composition": "NV",
+   "tc_meas": 8.95
+  },
+  {
+   "jid": "JVASP-20068",
+   "formula": "B2Ru",
+   "composition": "B2Ru",
+   "tc_meas": 0.8
+  },
+  {
+   "jid": "JVASP-20073",
+   "formula": "CTa",
+   "composition": "CTa",
+   "tc_meas": 8.637
+  },
+  {
+   "jid": "JVASP-20079",
+   "formula": "BTa",
+   "composition": "BTa",
+   "tc_meas": 4.0
+  },
+  {
+   "jid": "JVASP-20086",
+   "formula": "IrMo3",
+   "composition": "IrMo3",
+   "tc_meas": 8.031
+  },
+  {
+   "jid": "JVASP-20103",
+   "formula": "LaSe",
+   "composition": "LaSe",
+   "tc_meas": 1.02
+  },
+  {
+   "jid": "JVASP-20237",
+   "formula": "Ga2Y",
+   "composition": "Ga2Y",
+   "tc_meas": 1.68
+  },
+  {
+   "jid": "JVASP-20246",
+   "formula": "Nb3Os",
+   "composition": "Nb3Os",
+   "tc_meas": 0.663
+  },
+  {
+   "jid": "JVASP-20434",
+   "formula": "PtV3",
+   "composition": "PtV3",
+   "tc_meas": 3.005
+  },
+  {
+   "jid": "JVASP-20506",
+   "formula": "Ga2Y",
+   "composition": "Ga2Y",
+   "tc_meas": 1.68
+  },
+  {
+   "jid": "JVASP-20554",
+   "formula": "Be2Nb",
+   "composition": "Be2Nb",
+   "tc_meas": 2.15
+  },
+  {
+   "jid": "JVASP-20620",
+   "formula": "B6Y",
+   "composition": "B6Y",
+   "tc_meas": 5.693
+  },
+  {
+   "jid": "JVASP-20626",
+   "formula": "PtV3",
+   "composition": "PtV3",
+   "tc_meas": 3.005
+  },
+  {
+   "jid": "JVASP-35688",
+   "formula": "NV",
+   "composition": "NV",
+   "tc_meas": 8.95
+  },
+  {
+   "jid": "JVASP-36335",
+   "formula": "NNb",
+   "composition": "NNb",
+   "tc_meas": 13.544
+  },
+  {
+   "jid": "JVASP-36405",
+   "formula": "CTa",
+   "composition": "CTa",
+   "tc_meas": 8.637
+  },
+  {
+   "jid": "JVASP-36423",
+   "formula": "NZr",
+   "composition": "NZr",
+   "tc_meas": 9.85
+  },
+  {
+   "jid": "JVASP-36657",
+   "formula": "NV",
+   "composition": "NV",
+   "tc_meas": 8.95
+  },
+  {
+   "jid": "JVASP-36667",
+   "formula": "NZr",
+   "composition": "NZr",
+   "tc_meas": 9.85
+  },
+  {
+   "jid": "JVASP-37010",
+   "formula": "NTi",
+   "composition": "NTi",
+   "tc_meas": 5.6
+  },
+  {
+   "jid": "JVASP-37011",
+   "formula": "NTi",
+   "composition": "NTi",
+   "tc_meas": 5.6
+  },
+  {
+   "jid": "JVASP-37096",
+   "formula": "BMo",
+   "composition": "BMo",
+   "tc_meas": 0.25
+  },
+  {
+   "jid": "JVASP-39465",
+   "formula": "Re3W",
+   "composition": "Re3W",
+   "tc_meas": 8.733
+  },
+  {
+   "jid": "JVASP-49767",
+   "formula": "OTi",
+   "composition": "OTi",
+   "tc_meas": 0.72
+  },
+  {
+   "jid": "JVASP-50085",
+   "formula": "OTi",
+   "composition": "OTi",
+   "tc_meas": 0.72
+  },
+  {
+   "jid": "JVASP-50092",
+   "formula": "OTi",
+   "composition": "OTi",
+   "tc_meas": 0.72
+  },
+  {
+   "jid": "JVASP-578",
+   "formula": "NbS2",
+   "composition": "NbS2",
+   "tc_meas": 5.822
+  },
+  {
+   "jid": "JVASP-78338",
+   "formula": "Cr",
+   "composition": "Cr",
+   "tc_meas": 1.55
+  },
+  {
+   "jid": "JVASP-8075",
+   "formula": "GeMo3",
+   "composition": "GeMo3",
+   "tc_meas": 2.179
+  },
+  {
+   "jid": "JVASP-816",
+   "formula": "Al",
+   "composition": "Al",
+   "tc_meas": 1.254
+  },
+  {
+   "jid": "JVASP-910",
+   "formula": "La",
+   "composition": "La",
+   "tc_meas": 5.343
+  },
+  {
+   "jid": "JVASP-91617",
+   "formula": "GeV3",
+   "composition": "GeV3",
+   "tc_meas": 6.86
+  },
+  {
+   "jid": "JVASP-93368",
+   "formula": "NbO",
+   "composition": "NbO",
+   "tc_meas": 1.38
+  },
+  {
+   "jid": "JVASP-934",
+   "formula": "Nb",
+   "composition": "Nb",
+   "tc_meas": 8.998
+  },
+  {
+   "jid": "JVASP-961",
+   "formula": "Pb",
+   "composition": "Pb",
+   "tc_meas": 6.47
+  },
+  {
+   "jid": "JVASP-97358",
+   "formula": "CIY",
+   "composition": "CIY",
+   "tc_meas": 9.985
+  }
+ ]
+}
