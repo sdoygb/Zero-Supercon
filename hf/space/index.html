@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zero-Supercon · α²F → Tc</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Zero-Supercon</h1>
+    <p class="sub">
+      α²F → (λ, ω<sub>log</sub>, ω<sub>2</sub>) → μ* → T<sub>c</sub>.
+      μ* is derived from the lattice constant <em>a</em> and mean ion mass <em>M</em> —
+      no per-material fitting.
+    </p>
+    <p class="links">
+      <a href="https://github.com/sdoygb/Zero-Supercon">code</a> ·
+      <a href="https://huggingface.co/datasets/sdoygb/zero-supercon-bench">benchmark dataset</a> ·
+      <a href="https://github.com/sdoygb/Zero-Supercon/blob/main/README.md">docs</a>
+    </p>
+  </header>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Inputs</h2>
+      <div class="fields">
+        <label>λ <input id="lam" type="number" step="0.001" value="0.9377"></label>
+        <label>ω<sub>log</sub> (K) <input id="wlog" type="number" step="0.1" value="156.7"></label>
+        <label>ω<sub>2</sub> (K) <input id="w2" type="number" step="0.1" value="185.0"></label>
+        <label>a (Å) <input id="a" type="number" step="0.001" value="3.3004"></label>
+        <label>M (u) <input id="M" type="number" step="0.01" value="92.906"></label>
+      </div>
+      <fieldset class="mode">
+        <legend>μ*</legend>
+        <label><input type="radio" name="mus" value="derived" checked> derive from (a, M)</label>
+        <label><input type="radio" name="mus" value="fixed"> fixed <input id="mus_fixed" type="number" step="0.001" value="0.12"></label>
+      </fieldset>
+      <div class="presets">
+        <span>presets:</span>
+        <button data-preset="nb">Nb</button>
+        <button data-preset="mgb2">MgB₂</button>
+        <button data-preset="pb">Pb</button>
+      </div>
+      <p class="hint">ω<sub>2</sub> is the second moment ω<sub>2</sub> = [(2/λ)∫α²F·ω dω]<sup>1/2</sup>. It is not one of the two moments used by the McMillan form; without it f₂ cannot be computed.</p>
+    </div>
+
+    <div class="card results">
+      <h2>Results</h2>
+      <dl id="out">
+        <div><dt>μ</dt><dd id="mu">–</dd></div>
+        <div><dt>μ*</dt><dd id="mustar">–</dd></div>
+        <div><dt>ε<sub>F</sub>/ω<sub>D</sub></dt><dd id="ratio">–</dd></div>
+        <div class="sep"><dt>McMillan T<sub>c</sub></dt><dd id="tmc">–</dd></div>
+        <div><dt>f₁ · f₂</dt><dd id="f">–</dd></div>
+        <div class="big"><dt>Allen–Dynes T<sub>c</sub></dt><dd id="tad">–</dd></div>
+      </dl>
+      <p id="warning" class="warning" hidden>No superconducting solution: λ ≤ μ*(1 + 0.62λ).</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Two forms, one equation</h2>
+    <p>
+      With only (λ, ω<sub>log</sub>) the chain returns the <strong>McMillan</strong> form.
+      Adding ω<sub>2</sub> gives the <strong>full Allen–Dynes</strong> correction factors
+      f₁, f₂. On 837 JARVIS spectra the median predicted/calculated ratio moves from
+      0.881 to 0.914; on a Nb spectrum the two differ by 6% (10.28 → 10.91 K).
+    </p>
+    <div class="formula">T<sub>c</sub> = f₁ f₂ · (ω<sub>log</sub>/1.2) · exp[ −1.04(1+λ) / (λ − μ*(1+0.62λ)) ]</div>
+  </section>
+
+  <section class="card">
+    <h2>Benchmark (fixed split, 1,058 JARVIS entries)</h2>
+    <table>
+      <thead><tr><th>target</th><th>predictor</th><th>n</th><th>median ratio</th><th>[0.5,2]</th><th>ln corr</th></tr></thead>
+      <tbody>
+        <tr><td>T<sub>c</sub> (database)</td><td>McMillan</td><td>845</td><td>0.8844</td><td>0.9195</td><td>0.9943</td></tr>
+        <tr><td>T<sub>c</sub> (database)</td><td>full AD</td><td>837</td><td>0.9138</td><td>0.8901</td><td>0.9843</td></tr>
+        <tr><td>T<sub>c</sub> (database)</td><td>full ME</td><td>390</td><td>1.0180</td><td>0.9769</td><td>0.9751</td></tr>
+        <tr><td>experiment</td><td>McMillan</td><td>81</td><td>0.9103</td><td>0.4444</td><td>−0.0975</td></tr>
+      </tbody>
+    </table>
+    <p class="hint">The database T<sub>c</sub> is computed with McMillan–Allen–Dynes by NIST, not measured. The experimental subset is a rebuilt 81-row match and is noisy; see the dataset card.</p>
+  </section>
+
+  <footer>
+    <p>
+      Derived from Zero library Zb072 §11. Screening level only — not a predictive method.
+      Code MIT · benchmark data MIT (upstream JARVIS-SuperconDB and SuperCon cited on the dataset page).
+    </p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
