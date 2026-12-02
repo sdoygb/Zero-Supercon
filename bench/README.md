@@ -4,6 +4,8 @@
 > 性质：基准（不是新方法）。基准线只有两条：**两矩（McMillan／完整 Allen–Dynes）** 与 **全谱 ME**。
 > 日期：2026-12-02
 
+**在线版本**：数据已发布为 [zero-supercon-bench](https://huggingface.co/datasets/sdoygb/zero-supercon-bench)（HF dataset，三张表＋results.json）；交互演示见 [Space](https://huggingface.co/spaces/sdoygb/zero-supercon)。
+
 ## 数据与 split
 
 | 集合 | 数量 | 用途 |

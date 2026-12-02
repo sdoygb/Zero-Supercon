@@ -5,6 +5,8 @@
 
 **从 α²F 到临界温度的一条零参数链。** 材料只提供声子谱与结构；库仑赝势 μ\*、X（ε_F/ω_D）、T_c 的其余部分全部由式子给出。
 
+**在线演示**：[Hugging Face Space](https://huggingface.co/spaces/sdoygb/zero-supercon) ｜ **基准数据集**：[zero-supercon-bench](https://huggingface.co/datasets/sdoygb/zero-supercon-bench)
+
 ```
 α²F(ω) ──→ (λ, ω_log) ──→ μ* ──→ T_c
             §11.13          导出自 (a, M) 的几何量

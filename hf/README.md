@@ -17,6 +17,11 @@ hf/
   upload.py              一条命令推两个仓库
 ```
 
+## 已发布（2026-12-02）
+
+- dataset：https://huggingface.co/datasets/sdoygb/zero-supercon-bench
+- Space：https://huggingface.co/spaces/sdoygb/zero-supercon （static，RUNNING）
+
 ## 上传
 
 ```bash
