@@ -28,7 +28,12 @@ $$
 $$
 
 The first and last steps are standard (Eliashberg theory, McMillan's formula and
-the Allen--Dynes correction) and are implemented with NumPy only. The middle step
+the Allen--Dynes correction) and are implemented with NumPy only. When the input is
+$\alpha^2F$, the chain also computes $\omega_2$ and applies the Allen--Dynes
+correction factors $f_1,f_2$; when only $(\lambda,\omega_{\log})$ are given, it
+returns the McMillan form (no $f_1,f_2$). The difference is a few percent on the
+JARVIS set (median ratio 0.881 vs 0.914); the four-number interface cannot supply
+$\omega_2$, so the two forms are reported separately. The middle step
 is the reason the package exists: the Coulomb pseudopotential $\mu^*$ is computed
 from $a$ and $M$ through a Thomas--Fermi-screened Coulomb kernel on a half-filled
 cubic lattice, instead of being fixed to 0.1 or fitted per material. Once

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "zero-supercon"
-version = "1.0.1"
+version = "1.1.0"
 description = "From alpha^2F to Tc: a parameter-free chain (Zero library, Zb072 §11)"
 readme = "README.md"
 requires-python = ">=3.9"

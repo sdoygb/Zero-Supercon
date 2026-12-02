@@ -17,4 +17,5 @@ a2f = np.exp(-0.5 * ((omega - 40.0) / 12.0) ** 2)
 inp2 = from_a2f(omega, a2f, a=3.0, M_amu=50.0)
 out2 = chain(inp2)
 print("from a2f:", f"λ={out2.lam:.4f}", f"ω_log={out2.wlog_K:.1f} K",
-      f"μ*={out2.mu_star:.4f}", f"Tc={out2.Tc_K:.2f} K")
+      f"μ*={out2.mu_star:.4f}", f"Tc={out2.Tc_K:.2f} K",
+      f"form={out2.form}", f"f1·f2={out2.f1 * out2.f2:.3f}")

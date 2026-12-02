@@ -6,6 +6,7 @@
   T1  单条 MgB2-like：μ* 与 Tc 复现
   T2  845 条批量：中位比 0.884438、[0.5,2] 内 91.95%、ln 相关 0.994334
   T3  α²F 两矩：837 条可重算，λ 中位 0.565079、ω_log 中位 158.352 K
+  T4  α²F 路径补 ω_2 → f1、f2：Tc 必须是 McMillan 式乘 f1·f2
 
 两种跑法：
   pytest -q                      # CI 用
@@ -19,7 +20,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from zero_supercon import ChainInput, chain, load_jarvis, from_jarvis  # noqa: E402
+from zero_supercon import ChainInput, chain, load_jarvis, from_jarvis, from_a2f  # noqa: E402
 from zero_supercon.chain import chain_batch  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -77,9 +78,23 @@ def test_t3_moments():
     assert abs(float(np.median(wl_a)) - 158.3519) < 1e-3, f"ω_log 中位={np.median(wl_a)}"
 
 
+def test_t4_full_ad():
+    """T4：给 α²F 时补 ω_2，Tc = f1·f2·(McMillan 式)。"""
+    omega = np.linspace(0.1, 60.0, 600)
+    a2f = np.exp(-0.5 * ((omega - 20.0) / 5.0) ** 2)
+    full = chain(from_a2f(omega, a2f, a=3.3, M_amu=92.9))
+    mc = chain(ChainInput(a=3.3, M_amu=92.9, lam=full.lam, wlog_K=full.wlog_K))
+    assert full.form == "Allen-Dynes" and mc.form == "McMillan"
+    assert np.isfinite(full.w2_K) and full.w2_K > 0
+    assert abs(full.f1 - 1.081) < 5e-3 and abs(full.f2 - 1.015) < 5e-3, (full.f1, full.f2)
+    assert abs(full.Tc_K - full.f1 * full.f2 * mc.Tc_K) < 1e-9
+    assert full.Tc_K > mc.Tc_K
+
+
 def main():
     ok = True
-    for name, fn in (("T1", test_t1_single), ("T2", test_t2_batch), ("T3", test_t3_moments)):
+    for name, fn in (("T1", test_t1_single), ("T2", test_t2_batch),
+                     ("T3", test_t3_moments), ("T4", test_t4_full_ad)):
         if not HAS_DATA and fn is not test_t1_single:
             print(f"{name}  跳过：缺数据 {DATA}")
             continue

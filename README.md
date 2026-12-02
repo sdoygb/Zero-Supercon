@@ -55,6 +55,24 @@ python3 examples/batch_jarvis.py
 # n=845  median=0.8844  [0.5,2]=0.920  corr(ln)=0.9943
 ```
 
+## 两种 $T_c$ 形式（口径不同）
+
+| 输入 | 形式 | 式子 |
+|:--|:--|:--|
+| 只给 $(\lambda,\ \omega_{\log},\ a,\ M)$ | McMillan（Zb072 式 11.11） | $T_c=(\omega_{\log}/1.2)\exp[-1.04(1+\lambda)/(\lambda-\mu^*(1+0.62\lambda))]$ |
+| 给 $\alpha^2F$（自动算 $\omega_2$） | 完整 Allen–Dynes | $T_c=f_1f_2\cdot$ 上式 |
+
+$f_1,f_2$ 需要 $\omega_2=[(2/\lambda)\int\alpha^2F\,\omega\,d\omega]^{1/2}$，它不是两矩之一——所以**四个数只够 McMillan 式**；完整 Allen–Dynes 必须从 $\alpha^2F$ 进。给 $\alpha^2F$ 时 `out.form == "Allen-Dynes"`，`out.f1`、`out.f2` 可查。
+
+实测差（同一 837 条 JARVIS，同一 $\mu^*$；8 条 $\alpha^2F$ 采样含 NaN 未进）：
+
+| 形式 | 中位比 | $[0.5,2]$ 内 | $\ln$ 相关 |
+|:--|--:|--:|--:|
+| McMillan | 0.881 | 0.919 | 0.9943 |
+| 完整 Allen–Dynes | 0.914 | 0.890 | 0.9843 |
+
+Nb 上差 6%（$10.28\to10.91\ \mathrm K$）。补 $f_1f_2$ 让中位更接近 1，但倍数内覆盖率略降——**不是纯改进，是口径选择**。下方 845 条回归表（0.884）用的是第一条路径（库里的 $\lambda$、$\omega_{\log}$ 字段），保持可复现。
+
 ## 输入的四个数
 
 | 量 | 来源 | 说明 |
@@ -64,7 +82,7 @@ python3 examples/batch_jarvis.py
 | $a$ | 结构 | 晶格常数（Å），通常取 $abc$ 平均 |
 | $M$ | 成分 | 平均离子质量（u） |
 
-**其余全部导出**：$\mu$、$\mu^*$、$\varepsilon_F/\omega_D$、$T_c$。
+**其余全部导出**：$\mu$、$\mu^*$、$\varepsilon_F/\omega_D$、$T_c$（这四个数给的是 McMillan 式；完整 Allen–Dynes 见上一节）。
 
 ## 精度（实测，非估计）
 
@@ -96,7 +114,7 @@ python3 examples/batch_jarvis.py
 | $\varepsilon_F/\omega_D$ | $(ak_F)\sqrt{M/2m_e}$ | Zb072 命题 11.11 |
 | $\hat e^2=e^2/(at)$ | $2(a/a_B)/(ak_F)^2$ | Zb072 命题 11.12 |
 | $\mu^*$ | $\mu/(1+\mu\ln(\varepsilon_F/\omega_D))$ | Zb072 命题 11.13 |
-| $T_c$ | $(\omega_{\log}/1.2)\exp[-1.04(1+\lambda)/(\lambda-\mu^*(1+0.62\lambda))]$ | Zb072 式 (11.11) |
+| $T_c$ | $(\omega_{\log}/1.2)\exp[-1.04(1+\lambda)/(\lambda-\mu^*(1+0.62\lambda))]$；给 $\omega_2$ 时再乘 $f_1f_2$ | Zb072 式 (11.11)＋Allen–Dynes |
 
 ## 数据
 
@@ -106,10 +124,11 @@ python3 examples/batch_jarvis.py
 ## 测试
 
 ```bash
-pytest -q                          # 3 passed
+pytest -q                          # 4 passed
 python3 tests/test_regression.py   # 不装 pytest 也能跑
 # T1 μ*=0.098930  Tc=29.680818 K
 # T2 n=845 median=0.8844 [0.5,2]=0.920 corr=0.9943
+# T4 α²F 路径：Tc = f1·f2·(McMillan 式)
 # 全部通过
 ```
 

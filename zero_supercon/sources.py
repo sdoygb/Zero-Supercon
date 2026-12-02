@@ -15,7 +15,7 @@ from typing import Iterable, List, Optional
 
 import numpy as np
 
-from .chain import ChainInput, moments_from_a2f, MEV_TO_K
+from .chain import ChainInput, moments_from_a2f, omega2_from_a2f, MEV_TO_K
 
 # 常用元素的原子质量（u）；覆盖 JARVIS 里出现的 62 种元素
 ATOMIC_MASS = {
@@ -80,15 +80,20 @@ def from_jarvis(records: list, use_a2f: bool = False, require_tc: bool = False) 
             if x.size < 3:
                 continue
             lam, wl = moments_from_a2f(x, y, MEV_TO_K)
+            w2 = omega2_from_a2f(x, y, lam, MEV_TO_K)
+            if not np.isfinite(w2):
+                w2 = None
         else:
             lam, wl = r.get("lamb"), r.get("wlog")
+            w2 = None
         if lam is None or wl is None or not np.isfinite(lam) or not np.isfinite(wl):
             continue
-        outs.append(ChainInput(a=a, M_amu=m, lam=float(lam), wlog_K=float(wl)))
+        outs.append(ChainInput(a=a, M_amu=m, lam=float(lam), wlog_K=float(wl), w2_K=w2))
     return outs
 
 
 def from_a2f(omega, a2f, a: float, M_amu: float, unit_to_K: float = MEV_TO_K) -> ChainInput:
     """从自己的 α²F 数组构造输入。omega 的单位由 unit_to_K 指定（默认 meV）。"""
     lam, wl = moments_from_a2f(omega, a2f, unit_to_K)
-    return ChainInput(a=a, M_amu=M_amu, lam=lam, wlog_K=wl)
+    w2 = omega2_from_a2f(omega, a2f, lam, unit_to_K)
+    return ChainInput(a=a, M_amu=M_amu, lam=lam, wlog_K=wl, w2_K=w2)

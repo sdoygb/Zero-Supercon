@@ -43,6 +43,7 @@ class ChainInput:
     M_amu: float                 # 平均离子质量（原子质量单位）
     lam: float                   # λ（电声耦合）
     wlog_K: float                # ω_log（K）
+    w2_K: Optional[float] = None    # ω_2（K）；给了才算 Allen–Dynes 的 f1、f2
     e2hat: Optional[float] = None   # ê² = e²/(at)；不给则由 a 与裸带算
 
     # 可选：来自结构的更精确信息
@@ -60,6 +61,10 @@ class ChainOutput:
     ln_EF_over_wD: float
     Tc_K: float
     parts: dict
+    w2_K: Optional[float] = None
+    f1: float = 1.0
+    f2: float = 1.0
+    form: str = "McMillan"
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -84,6 +89,19 @@ def moments_from_a2f(omega, a2f, unit_to_K: float = MEV_TO_K):
     return lam, wlog
 
 
+def omega2_from_a2f(omega, a2f, lam: float, unit_to_K: float = MEV_TO_K) -> float:
+    """ω_2 = [(2/λ)∫α²F·ω dω]^{1/2}（K）。Allen–Dynes 的 f2 需要它，它不是两矩之一。"""
+    omega = np.asarray(omega, dtype=float)
+    a2f = np.asarray(a2f, dtype=float)
+    m = (omega > 0) & (a2f >= 0)
+    if m.sum() < 3 or not np.isfinite(lam) or lam <= 0:
+        return float("nan")
+    s = float(_TRAPZ(a2f[m] * omega[m], omega[m]))
+    if s <= 0:
+        return float("nan")
+    return float(np.sqrt(2.0 * s / lam)) * unit_to_K
+
+
 def mu_hat(e2hat: float, N0: float = N0_LATTICE, q2: float = Q2_LATTICE) -> float:
     """命题 11.9：μ = N(0)·⟨V_C⟩_FS，Thomas–Fermi 屏蔽。"""
     kappa2 = 4.0 * np.pi * e2hat * N0
@@ -95,12 +113,31 @@ def mu_star(mu: float, ln_EF_over_wD: float) -> float:
     return mu / (1.0 + mu * ln_EF_over_wD)
 
 
-def allen_dynes(lam: float, wlog_K: float, ms: float) -> float:
-    """式 (11.11)：Allen–Dynes 形式（μ* 由上面导出，不是输入）。"""
+def ad_corrections(lam: float, wlog_K: float, ms: float, w2_K: float):
+    """Allen–Dynes 的两个修正因子（f1、f2）。w2_K 是 ω_2，不是 ω_log。"""
+    if not np.isfinite(w2_K) or w2_K <= 0 or not np.isfinite(wlog_K) or wlog_K <= 0:
+        raise ValueError("给 f1、f2 需要正的 ω_2 与 ω_log")
+    D1 = 2.46 * (1.0 + 3.8 * ms)
+    D2 = 1.82 * (1.0 + 6.3 * ms) * w2_K / wlog_K
+    f1 = (1.0 + (lam / D1) ** 1.5) ** (1.0 / 3.0)
+    f2 = 1.0 + (w2_K / wlog_K - 1.0) * lam * lam / (lam * lam + D2 * D2)
+    return f1, f2
+
+
+def allen_dynes(lam: float, wlog_K: float, ms: float, w2_K: Optional[float] = None) -> float:
+    """Allen–Dynes 形式（μ* 由上面导出，不是输入）。
+
+    只给 (λ, ω_log) 时返回 McMillan 指数式（Zb072 式 11.11，无 f1、f2）；
+    再给 ω_2 时补上 f1、f2，才是完整的 Allen–Dynes。
+    """
     den = lam - ms * (1.0 + 0.62 * lam)
     if den <= 0:
         return float("nan")
-    return wlog_K / 1.2 * np.exp(-1.04 * (1.0 + lam) / den)
+    tc = wlog_K / 1.2 * np.exp(-1.04 * (1.0 + lam) / den)
+    if w2_K is None:
+        return tc
+    f1, f2 = ad_corrections(lam, wlog_K, ms, w2_K)
+    return f1 * f2 * tc
 
 
 def chain(inp: ChainInput, bare_band: bool = True) -> ChainOutput:
@@ -121,11 +158,16 @@ def chain(inp: ChainInput, bare_band: bool = True) -> ChainOutput:
     mu = mu_hat(e2hat)
     lnL = float(np.log(AK_F * np.sqrt(M / 2.0)))     # ln(ε_F/ω_D)
     ms = mu_star(mu, lnL)
-    tc = allen_dynes(inp.lam, inp.wlog_K, ms)
+    f1 = f2 = 1.0
+    form = "McMillan"
+    if inp.w2_K is not None and np.isfinite(inp.w2_K) and inp.w2_K > 0:
+        f1, f2 = ad_corrections(inp.lam, inp.wlog_K, ms, inp.w2_K)
+        form = "Allen-Dynes"
+    tc = f1 * f2 * allen_dynes(inp.lam, inp.wlog_K, ms)
 
     return ChainOutput(
         lam=inp.lam, wlog_K=inp.wlog_K, mu=mu, mu_star=ms, e2hat=e2hat,
-        ln_EF_over_wD=lnL, Tc_K=tc,
+        ln_EF_over_wD=lnL, Tc_K=tc, w2_K=inp.w2_K, f1=f1, f2=f2, form=form,
         parts={"N0": N0_LATTICE, "q2": Q2_LATTICE, "akF": AK_F,
                "kappa2": 4.0 * np.pi * e2hat * N0_LATTICE})
 
@@ -147,5 +189,16 @@ def chain_batch(inputs, bare_band: bool = True):
     ms = mu / (1.0 + mu * lnL)
     den = lam - ms * (1.0 + 0.62 * lam)
     ok = den > 0
-    tc = np.where(ok, wl / 1.2 * np.exp(-1.04 * (1.0 + lam) / np.where(ok, den, 1.0)), np.nan)
-    return tc, ms, {"e2hat": e2h, "mu": mu, "ln_EF_over_wD": lnL}
+    base = np.where(ok, wl / 1.2 * np.exp(-1.04 * (1.0 + lam) / np.where(ok, den, 1.0)), np.nan)
+    w2 = np.array([np.nan if x.w2_K is None else x.w2_K for x in inputs], dtype=float)
+    f1 = np.ones_like(lam)
+    f2 = np.ones_like(lam)
+    has2 = np.isfinite(w2) & (w2 > 0)
+    if has2.any():
+        D1 = 2.46 * (1.0 + 3.8 * ms)
+        D2 = 1.82 * (1.0 + 6.3 * ms) * w2 / wl
+        f1[has2] = (1.0 + (lam[has2] / D1[has2]) ** 1.5) ** (1.0 / 3.0)
+        f2[has2] = 1.0 + (w2[has2] / wl[has2] - 1.0) * lam[has2] ** 2 / (lam[has2] ** 2 + D2[has2] ** 2)
+    tc = f1 * f2 * base
+    return tc, ms, {"e2hat": e2h, "mu": mu, "ln_EF_over_wD": lnL,
+                    "w2_K": w2, "f1": f1, "f2": f2}
