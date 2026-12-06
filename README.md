@@ -125,18 +125,19 @@ Nb 上差 6%（$10.28\to10.91\ \mathrm K$）。补 $f_1f_2$ 让中位更接近 1
 
 ## 数据
 
-`data/jarvis_supercon.json` — JARVIS-SuperconDB（figshare [21370572](https://figshare.com/articles/dataset/JARVIS-SuperconDB/21370572)），1,058 条，含 α²F、λ、ω_log、结构。
+`data/jarvis_supercon.json` — JARVIS-SuperconDB（figshare [21370572](https://figshare.com/articles/dataset/JARVIS-SuperconDB/21370572)），1,058 条，含 α²F、λ、ω_log、结构。**库里的 `Tc` 列是 μ\*=0.085 的 Allen–Dynes 计算值**，由数据反解得到（845 条，最大 $|\Delta\ln T_c|=8.5\times10^{-14}$）；口径与排除的两种解释见 [bench/PROVENANCE.md](bench/PROVENANCE.md)。
 `data/batch_tc_table.csv` — 本工具在全部 1,058 条上的输出（16 列）。
 `data/window_isome.json` — 5 条 slab 模型谱（λ=3.35–4.66）上 IsoME 全谱 ME 与 McMillan／完整 AD 的对照（μ*=0.12）。
 
 ## 测试
 
 ```bash
-pytest -q                          # 4 passed
+pytest -q                          # 5 passed
 python3 tests/test_regression.py   # 不装 pytest 也能跑
 # T1 μ*=0.098930  Tc=29.680818 K
 # T2 n=845 median=0.8844 [0.5,2]=0.920 corr=0.9943
 # T4 α²F 路径：Tc = f1·f2·(McMillan 式)
+# T5 库值 = McMillan(μ*=0.085)，对数残差 < 1e-9
 # 全部通过
 ```
 
