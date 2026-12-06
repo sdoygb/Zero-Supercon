@@ -1,0 +1,24 @@
+{
+ "n_eval": 845,
+ "identified_mu_star": 0.085,
+ "max_abs_ln_residual": 8.527e-14,
+ "prefactor": "omega_log/1.2 (fit to 1.0000; theta_D branch ruled out)",
+ "mu_star_zero_chain": {
+  "median": 0.0997,
+  "q25": 0.0974,
+  "q75": 0.1022,
+  "min": 0.085,
+  "max": 0.1188
+ },
+ "ratio_tc_zero_over_db": {
+  "median": 0.8844,
+  "q25": 0.7119,
+  "q75": 0.9576,
+  "within_0.5_2": 0.9195
+ },
+ "sensitivity_lnTc_per_0.01_mustar": {
+  "median": -0.1033,
+  "min": -0.9474,
+  "max": -0.0085
+ }
+}

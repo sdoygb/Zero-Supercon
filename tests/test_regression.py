@@ -91,10 +91,34 @@ def test_t4_full_ad():
     assert full.Tc_K > mc.Tc_K
 
 
+def test_t5_library_mustar():
+    """T5：库里的 Tc 列 = McMillan(μ*=0.085)，逐条复现到机器精度。
+
+    这是对 命题 11.5 的第二条独立实现：不反解，而是正向代入 μ*=0.085，
+    看 845 条的对数残差是否为零。同时钉住导出 μ* 的中位 0.0997。
+    """
+    if not HAS_DATA:
+        import pytest
+
+        pytest.skip(f"缺数据 {DATA}")
+    keep, inputs, tc, ms, det = _batch()
+    lam = np.array([x.lam for x in inputs])
+    wl = np.array([x.wlog_K for x in inputs])
+    db = np.array([r["Tc"] for r in keep])
+    m = np.isfinite(tc) & (tc > 0) & (db > 0)
+    den = lam[m] - 0.085 * (1.0 + 0.62 * lam[m])
+    assert (den > 0).all()
+    tc_lib = wl[m] / 1.2 * np.exp(-1.04 * (1.0 + lam[m]) / den)
+    worst = float(np.max(np.abs(np.log(tc_lib / db[m]))))
+    assert worst < 1e-9, f"最大对数残差 {worst:.2e}"
+    assert abs(float(np.median(ms)) - 0.099658) < 1e-4, f"μ* 中位={np.median(ms)}"
+
+
 def main():
     ok = True
     for name, fn in (("T1", test_t1_single), ("T2", test_t2_batch),
-                     ("T3", test_t3_moments), ("T4", test_t4_full_ad)):
+                     ("T3", test_t3_moments), ("T4", test_t4_full_ad),
+                     ("T5", test_t5_library_mustar)):
         if not HAS_DATA and fn is not test_t1_single:
             print(f"{name}  跳过：缺数据 {DATA}")
             continue

@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased — 2026-12-06
+
+- `bench/PROVENANCE.md` + `bench/check_provenance.py`: the `Tc` column of
+  JARVIS-SuperConDB is the Allen–Dynes expression at `mu* = 0.085` (max
+  `|Δln Tc|` = 8.5e-14 over the 845 entries with `Tc > 0.05 K`). The note rules
+  out a `theta_D/1.45` prefactor and the `f1,f2` corrections, and states that
+  the median ratio 0.8844 in `results.json` is the difference between the
+  derived `mu*` (0.0997) and the library's 0.085, not a formula error.
+- T5 test: forward reproduction at `mu* = 0.085` (residual `< 1e-9`) and the
+  derived `mu*` median `0.0997`.
+- `bench/README.md`: a "Tc 列的口径" section so the 0.8844 is not read as an
+  accuracy score.
+
 ## 1.1.0 — 2026-12-02
 
 - **完整的 Allen–Dynes**：新增 `omega2_from_a2f`、`ad_corrections`；`ChainInput.w2_K`
