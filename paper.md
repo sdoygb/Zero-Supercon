@@ -41,17 +41,20 @@ $\alpha^2F$, $a$ and $M$ are supplied, the chain contains no adjustable paramete
 
 The implementation follows the derivation documented in the Zero library
 (Zb072 §11) [@zb072; @zero_library]; every formula and its provenance is listed in
-`docs/FORMULA_MAP.md`. The two lattice constants used by the screened kernel
+`docs/FORMULA_MAP.md`, and the article-level index is `docs/ZERO_SOURCES.md`. The two lattice constants used by the screened kernel
 ($N(0)=0.3713$ and $\langle q^2\rangle=18.97$, half filling) are fixed model
 choices, not per-material fits; they are documented in the code and in the formula
 map.
 
 Validation on 845 entries of JARVIS-SuperconDB [@choudhary2023] gives a median
 predicted/calculated ratio of 0.884, 91.95% of entries within a factor of two, and
-a log-space correlation of 0.9943. Against 74 experimental entries the median
-ratio is 0.992, but the scatter is large (log correlation 0.243, 52.7% within a
-factor of two). The package is therefore a screening aid, not a predictive
-method.
+a log-space correlation of 0.9943. Against the 81 experimental rows shipped in
+`bench/data/measured_matches.json` (matched by composition to JARVIS) the median
+ratio is 0.910, with 44.4% within a factor of two and a log correlation of
+-0.098: the experimental target is itself noisy, and the
+package is a screening aid, not a predictive method. `Zb072` §11.15 reports 74
+MDR-matched entries with median 0.992; that match table is not shipped and its
+statistics are not used above.
 
 # Statement of need
 
@@ -96,8 +99,9 @@ of that step.
 
 # Research impact
 
-The package was used to generate the $T_c$ values reported in the Zd preprint
-series (29 items, Zenodo, 2026) and in Zb072 §11. It has no external adopters yet.
+The package was used to generate the $T_c$ values reported in the `Zd` series
+(29 articles bundled in `papers/`, 52 in the Zero library; Zenodo, 2026) and in
+`Zb072` §11. It has no external adopters yet.
 The 845-entry validation is shipped as a regression test, so the numbers quoted
 above can be reproduced with one command.
 

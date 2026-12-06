@@ -8,10 +8,15 @@
 - <https://zenodo.org/records/23899975>
 - PDF 单篇，§11 即本工具实现的链。
 
+## 推导出处索引
+
+- [`ZERO_SOURCES.md`](ZERO_SOURCES.md) —— 文章级索引：工具每段链、每个输入对应 `Zb072` §11 的命题号与 `Zd` 系列篇目（含「哪些不在本包内」与数据来源计数）。
+- [`FORMULA_MAP.md`](FORMULA_MAP.md) —— 公式级索引：每个式子到代码函数。
+
 ## 本工具
 
 - GitHub: <https://github.com/sdoygb/Zero-Supercon>
-- 版本：v1.0.0
+- 版本：v1.1.0
 - 数据：JARVIS-SuperconDB（figshare 21370572）与 SuperCon（MDR，DOI 10.48505/nims.4487）
 
 ## 引用

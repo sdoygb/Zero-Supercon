@@ -17,7 +17,6 @@ test = ["pytest>=7"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-keywords = ["superconductivity", "critical temperature", "electron-phonon"]
 
 [project.urls]
 Source = "https://github.com/sdoygb/Zero-Supercon"
