@@ -20,6 +20,9 @@ Tc = (wlog/1.2) * exp( -1.04*(1+lambda) / (lambda - mu*(1+0.62*lambda)) ),   mu*
   fixed, the single remaining parameter pins to `0.0850` and the residual is at
   machine level.
 
+Published as a data note with a DOI:
+<https://doi.org/10.5281/zenodo.24889399> (technical note, 2026-12-06).
+
 This is an independent reproduction of the internal check stated as `Zb072`
 命题 11.5 (that the library value is an Allen–Dynes computed value at
 `mu* = 0.085`, exact to 0.0). Reproduce with
