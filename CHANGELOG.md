@@ -2,6 +2,9 @@
 
 ## Unreleased — 2026-12-06
 
+- `examples/batch_jarvis.py` warns on stderr when rows share a reduced
+  composition. `examples/phase_spread.py` shows the spread of calculated
+  JARVIS Tc values in the batch and its stable subset (#2).
 - `bench/PROVENANCE.md` + `bench/check_provenance.py`: the `Tc` column of
   JARVIS-SuperConDB is the Allen–Dynes expression at `mu* = 0.085` (max
   `|Δln Tc|` = 8.5e-14 over the 845 entries with `Tc > 0.05 K`). The note rules

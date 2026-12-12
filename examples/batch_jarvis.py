@@ -5,13 +5,14 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from zero_supercon import load_jarvis, from_jarvis
 from zero_supercon.chain import chain_batch
+from examples.phase_spread import batch_rows, warn_if_shared
 
 path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "jarvis_supercon.json")
 
 recs = load_jarvis(path)
-keep = [r for r in recs
-        if r.get("Tc", 0) > 0.05 and r.get("lamb", 0) > 0.02 and (r.get("atoms") or {}).get("elements")]
+keep = batch_rows(recs)
+warn_if_shared(keep)
 inputs = from_jarvis(keep, require_tc=False)
 
 # 逐条对齐：from_jarvis 可能跳过个别条目，改走同一条路径逐条算
