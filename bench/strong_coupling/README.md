@@ -67,6 +67,32 @@ The 229 inverse interpolations match the archive to 10⁻⁸ K. For example, the
 
 In the panel the median absolute difference between our ME result and the archived value is 0.0095 K for the 14 local brackets and 0.274 K for the 14 flagged traces. Different numerical settings and interpolation rules can contribute. The flags alone do not identify a material's true transition or establish which values were used in the published analysis.
 
+## Replaying the EPW solver on 240 scans
+
+Why does a positive eigenvalue sometimes jump to a negative value? [replay.py](replay.py) compares two solvers on the **same matrix at the same temperature**. It keeps only the 240 workflows with linked settings. This leaves 27 of the 28 strong-coupling cases and 213 lower-coupling controls. The calculation runs offline with NumPy. From the repository root run
+
+```sh
+python bench/strong_coupling/replay.py --jobs 4 --out replay.csv --points points.csv
+```
+
+Use one BLAS thread per process if needed. `--points` is optional. [replay.npz](replay.npz) holds the stored signed eigenvalues keyed by UUID on consecutive 1 K steps starting at 1 K. Some traces end early. The keys ending in `_control` contain energy and first-width density for the controls. The other spectra come from `spectra.npz`. The extractor verifies the settings against the linked input parameters.
+
+The power iteration reproduced **all 9,141 archived readings** to within 6 × 10⁻⁸. Direct diagonalization found 14 negative readings across seven workflows where the largest eigenvalue was still above +1. For example, at 25 K in Nb₆Sn₂ the power estimate is −1.243007 and the largest eigenvalue is +1.139779. The direct branch crosses between 27 and 28 K. Its linear interpolation gives 27.576 K versus 25.613 K in the archive.
+
+| Archived trace | With settings | Direct downward crossing | Median absolute change in K where both exist |
+| --- | ---: | ---: | ---: |
+| Local bracket | 209 | 208 | 0.057 |
+| Nonlocal pair | 13 | 13 | 0.253 |
+| Below threshold | 18 | 0 | — |
+
+The one lost local crossing is B₄C₄Ca₂ (`2a626665…`), with power estimate 1.0052912 and largest eigenvalue 0.9993131 at the 1 K lower limit. Blank temperatures in [replay.csv](replay.csv) mean no resolved crossing in the sampled range. The 27 direct crossings in the strong-coupling set all agree within 0.011 K with the independent folded calculation in [comparison.csv](comparison.csv). That agreement checks consistency between discretizations under the chosen settings. Both use the same input spectra.
+
+**Why a smaller residual can hurt.** Unshifted power iteration tends toward the eigenvalue with largest magnitude. A residual test alone cannot tell whether it is the largest algebraically. In each of the 13 nonlocal traces, take the last positive sample before the sign switch. Changing just the residual tolerance from 0.01 to 10⁻⁶ made *all 13* power estimates negative. At those same points the largest algebraic eigenvalue remained above +1. A seven-dimensional Einstein-mode [regression test](../../tests/test_strong_coupling.py) isolates this behavior without material data.
+
+**Reconstruction.** See the [EPW 5.7 isotropic matrix](https://github.com/QEF/q-e/blob/b4c5e8deeb7d1863e7553a87b45f8d22c21926a5/EPW/src/supercond_iso.f90#L1554-L1604) and [solver choices](https://github.com/QEF/q-e/blob/b4c5e8deeb7d1863e7553a87b45f8d22c21926a5/EPW/src/supercond.f90#L1272-L1318) as reference implementations. With N positive frequencies up to 500 meV, retain indices 1−N through N−1, including the unmatched last positive frequency. Define Dᵢ = |2i+1|, sᵢ = sign(2i+1) and Lᵢⱼ = q(|i−j|) using the transfer function above. Subtract μ* = 0.13 from every matrix element and also subtract sᵢ(Ls)ᵢ on the diagonal to form H. Replay the all-ones power iteration on H D⁻¹ with the original iteration limit of 500. For the direct check diagonalize the symmetric, similar matrix D⁻¹ᐟ² H D⁻¹ᐟ² and use its largest eigenvalue. The [EPW input reference](https://docs.epw-code.org/Inputs/Inputs.html#tc-linear-solver) also lists a LAPACK solver. Here we reconstructed the matrices in NumPy without running EPW.
+
+These checks concern archived calculations. They cannot establish experimental temperatures or the impact on any published conclusions.
+
 ## Rebuild the data files
 
 Use the [Materials Cloud v4 record](https://archive.materialscloud.org/records/0kqen-w8h90), file `EPW-screening.aiida` (7.8 GiB, published MD5 `3b172f4f0555f06cfa99e1c7e856c9bd`). Allow about 1.1 GiB of temporary space for its SQLite database. No AiiDA service is required.

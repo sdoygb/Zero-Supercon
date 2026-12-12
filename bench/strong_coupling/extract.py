@@ -101,7 +101,7 @@ def trace_audit(trace, tc):
 
 
 def extract(db, read, dest):
-    rows, panel = [], {}
+    rows, panel, replay = [], {}, {}
     for uid, st, aid, md, t, emd, p, creator in db.execute(QUERY):
         x = array(read, md, "frequency")
         y = array(read, md, "a2f")
@@ -135,6 +135,24 @@ def extract(db, read, dest):
                 atol=1e-6,
                 rtol=0,
             )
+            expected = dict(
+                tc_linear=True,
+                liso=True,
+                tc_linear_solver="power",
+                conv_thr_iaxis=0.01,
+                nsiter=500,
+                nstemp=40,
+                temps="1 40",
+            )
+            if any(params.get(k) != v for k, v in expected.items()) or params.get(
+                "nswi"
+            ):
+                raise ValueError("Unexpected solver settings " + uid)
+            np.testing.assert_array_equal(trace[:, 0], np.arange(1, len(trace) + 1))
+            # Some archived traces stop before 40 K. Keep only observed samples.
+            replay[uid] = trace[:, 1]
+            if lam[0] <= 1.5:
+                replay[uid + "_control"] = np.column_stack([x, y[:, 0]])
         script = json.loads(creator)["o"]["source_file"]["k"] if creator else ""
         rows.append(
             dict(
@@ -161,6 +179,7 @@ def extract(db, read, dest):
         writer.writeheader()
         writer.writerows(rows)
     np.savez_compressed(dest / "spectra.npz", **panel)
+    np.savez_compressed(dest / "replay.npz", **replay)
 
 
 if __name__ == "__main__":

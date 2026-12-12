@@ -41,7 +41,7 @@ def leading(energy, weights, temp, mu, cutoff):
         raise ValueError("Cutoff below the first frequency")
     i = np.arange(n)
     transfer = np.arange(2 * n) * step
-    q = (1 / (1 + (transfer[:, None] / energy) ** 2)) @ weights
+    q = np.einsum("ij,j->i", 1 / (1 + (transfer[:, None] / energy) ** 2), weights)
     same = q[np.abs(i[:, None] - i)]
     opposite = q[i[:, None] + i + 1]
     # d_i = (2i+1) Z_i. Truncate the normal and gap sums at the same energy.
