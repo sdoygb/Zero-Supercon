@@ -9,7 +9,7 @@ import sys
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-if __name__ == "__main__":
+if not __package__:
     sys.path.insert(0, str(HERE.parents[1]))
 
 from zero_supercon import allen_dynes  # noqa: E402

@@ -1,6 +1,8 @@
 # A strong-coupling comparison on 28 computed spectra
 
-[Issue #1](https://github.com/sdoygb/Zero-Supercon/issues/1) asks how well a moment formula represents strong-coupling spectra from dynamically screened structures. This benchmark adds 28 workflows covering 24 reduced compositions, selected from 250 calculations by [Bercx et al. (2025)](https://doi.org/10.1103/sb28-fjc9). Dynamic stability follows their screening procedure. All temperatures here are **model outputs**. The parent study discusses false positives and magnetic competitors. The sample has no room-temperature examples.
+[Issue #1](https://github.com/sdoygb/Zero-Supercon/issues/1) asks how well a moment formula represents strong-coupling spectra from dynamically screened structures. This benchmark adds 28 workflows covering 24 reduced compositions, selected from 250 calculations by [Bercx et al. (2025)](https://doi.org/10.1103/sb28-fjc9). All temperatures here are **model outputs**. The parent study discusses false positives and magnetic competitors. The sample has no room-temperature examples.
+
+**Sampling and stability matter.** In 6 of 23 pairs below a 0.5 K mesh-change threshold in the archived estimate, the full-spectrum result changes by at least 0.5 K. The two largest spectral-shape outliers, In and CuTe₂, have imaginary harmonic modes in a reconstruction of their fine grids. See [sampling and phonon checks](SAMPLING.md) before using these cases as stable references.
 
 ## Main result
 

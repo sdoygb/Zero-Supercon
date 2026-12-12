@@ -1,0 +1,4 @@
+case,epw,raw_max_err_cm1,path_points,path_negative_modes,path_replay_max_err_meV,path_sign_preserved_max_err_meV,mesh,mesh_q,negative_q,negative_q_lower,min_meV,i,j,k,negative_modes_in_window,positive_modes_in_window,positive_lower,positive_upper,rounding_Ry2
+CuTe2,5.4,0.0000468,258,0,0.0000650,0.0000650,36x36x25,32400,930,928,-3.801104,11,25,9,146,202,202,204,1.523e-11
+In,5.4,0.0000295,327,54,0.0000648,2.3229894,41x41x41,68921,1780,1780,-1.214045,1,28,13,1428,2138,2138,2154,4.533e-12
+In-control,5.7,0.0000296,332,0,0.0000664,0.0000664,33x33x33,35937,0,0,0.000000,0,0,0,0,116,116,116,5.958e-12
