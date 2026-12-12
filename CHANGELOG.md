@@ -2,16 +2,15 @@
 
 ## Unreleased — 2026-12-06
 
-- Add optional `eliashberg_scan` for full-spectrum linearized isotropic
-  calculations with explicit μ*, signed frequency pairs and an inspectable
-  temperature trace. The original chain and benchmark data are unchanged (#1).
-
 - `bench/PROVENANCE.md` + `bench/check_provenance.py`: the `Tc` column of
   JARVIS-SuperConDB is the Allen–Dynes expression at `mu* = 0.085` (max
   `|Δln Tc|` = 8.5e-14 over the 845 entries with `Tc > 0.05 K`). The note rules
   out a `theta_D/1.45` prefactor and the `f1,f2` corrections, and states that
   the median ratio 0.8844 in `results.json` is the difference between the
   derived `mu*` (0.0997) and the library's 0.085, not a formula error.
+- Add optional `eliashberg_scan` for full-spectrum linearized isotropic
+  calculations with explicit μ*, signed frequency pairs and an inspectable
+  temperature trace. The original chain and benchmark data are unchanged (#1).
 - T5 test: forward reproduction at `mu* = 0.085` (residual `< 1e-9`) and the
   derived `mu*` median `0.0997`.
 - `bench/README.md`: a "Tc 列的口径" section so the 0.8844 is not read as an
