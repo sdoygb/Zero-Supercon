@@ -13,6 +13,10 @@
 - `bench/README.md`: a "Tc 列的口径" section so the 0.8844 is not read as an
   accuracy score.
 
+- `bench/strong_coupling/`: an independent 28-spectrum comparison of
+  linearized isotropic Eliashberg and Allen–Dynes temperatures, including
+  numerical broadening and Coulomb convention controls (#1).
+
 ## 1.1.0 — 2026-12-02
 
 - **完整的 Allen–Dynes**：新增 `omega2_from_a2f`、`ad_corrections`；`ChainInput.w2_K`

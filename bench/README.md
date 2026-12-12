@@ -6,6 +6,12 @@
 
 **在线版本**：数据已发布为 [zero-supercon-bench](https://huggingface.co/datasets/sdoygb/zero-supercon-bench)（HF dataset，三张表＋results.json）；交互演示见 [Space](https://huggingface.co/spaces/sdoygb/zero-supercon)。
 
+## 强耦合补充基准
+
+[Strong-coupling benchmark](strong_coupling/README.md) 从 Materials Cloud 的 250 条计算记录中选出
+28 条首个展宽下 λ > 1.5 的谱，比较完整 Allen–Dynes 与线性化各向同性 Eliashberg 解。
+算例包含十种展宽、匹配的 Debye 谱和库仑赝势口径检查。它独立于下面的固定划分，温度均为计算值。
+
 ## 数据与 split
 
 | 集合 | 数量 | 用途 |
