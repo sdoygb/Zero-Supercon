@@ -2,6 +2,10 @@
 
 ## Unreleased — 2026-12-06
 
+- Add optional `eliashberg_scan` for full-spectrum linearized isotropic
+  calculations with explicit μ*, signed frequency pairs and an inspectable
+  temperature trace. The original chain and benchmark data are unchanged (#1).
+
 - `bench/PROVENANCE.md` + `bench/check_provenance.py`: the `Tc` column of
   JARVIS-SuperConDB is the Allen–Dynes expression at `mu* = 0.085` (max
   `|Δln Tc|` = 8.5e-14 over the 845 entries with `Tc > 0.05 K`). The note rules

@@ -57,6 +57,22 @@ python3 examples/batch_jarvis.py
 # n=845  median=0.8844  [0.5,2]=0.920  corr(ln)=0.9943
 ```
 
+### 可选的全谱计算
+
+有完整的 α²F 时，可独立调用各向同性、偶频的线性化 Eliashberg 求解器。下面是一个人工谱，能量单位为 meV，温度单位为 K。
+
+```python
+import numpy as np
+from zero_supercon import eliashberg_scan
+
+omega = [0.75, 2.5, 7, 12, 24.5]
+a2f = [0.01, 0.18, 0.72, 0.51, 0.0]
+scan = eliashberg_scan(omega, a2f, np.arange(5, 35.1, 0.25), mu_star=0.10)
+print(scan.Tc_K)  # 约 16.41 K
+```
+
+此处需要显式指定截断能量下的 μ*。只有温度网格上出现唯一的从上到下穿过 +1 的交点时才返回温度，否则 `Tc_K` 为 `None`。可查看 `scan.eigenvalues`，加密温度网格并增大 `n_matsubara` 检查收敛性。详见[方程、截断与收敛示例](docs/ELIASHBERG.md)。原有 `chain` 的行为不变。
+
 ## 两种 $T_c$ 形式（口径不同）
 
 | 输入 | 形式 | 式子 |
