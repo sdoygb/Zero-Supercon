@@ -8,6 +8,9 @@
   out a `theta_D/1.45` prefactor and the `f1,f2` corrections, and states that
   the median ratio 0.8844 in `results.json` is the difference between the
   derived `mu*` (0.0997) and the library's 0.085, not a formula error.
+- Add optional `eliashberg_scan` for full-spectrum linearized isotropic
+  calculations with explicit μ*, signed frequency pairs and an inspectable
+  temperature trace. The original chain and benchmark data are unchanged (#1).
 - T5 test: forward reproduction at `mu* = 0.085` (residual `< 1e-9`) and the
   derived `mu*` median `0.0997`.
 - `bench/README.md`: a "Tc 列的口径" section so the 0.8844 is not read as an

@@ -23,10 +23,12 @@ zero_supercon —— 从 α²F 到临界温度的零参数链
 from .chain import (ChainInput, ChainOutput, chain, mu_hat, mu_star,
                     moments_from_a2f, omega2_from_a2f, ad_corrections, allen_dynes)
 from .sources import from_jarvis, from_a2f, load_jarvis
+from .eliashberg import EliashbergScan, eliashberg_scan
 
 __version__ = "1.1.0"
 __all__ = [
     "ChainInput", "ChainOutput", "chain", "mu_hat", "mu_star",
     "moments_from_a2f", "omega2_from_a2f", "ad_corrections", "allen_dynes",
     "from_jarvis", "from_a2f", "load_jarvis",
+    "EliashbergScan", "eliashberg_scan",
 ]
